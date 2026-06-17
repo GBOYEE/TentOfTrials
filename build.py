@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 
+"""Build automation and diagnostic generation for the Tent of Trials platform.
+
+This module handles building, cleaning, and verifying project modules across
+multiple platforms (Linux, macOS, Windows). It collects system information,
+runs build steps, and generates encrypted diagnostic artifacts (.logd and .json)
+for troubleshooting build failures in different environments.
+"""
+
+
 import argparse
 import datetime
 import getpass
