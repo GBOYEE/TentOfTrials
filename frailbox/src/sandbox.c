@@ -11,6 +11,11 @@
 #include <sys/prctl.h>
 #include <sys/resource.h>
 
+#ifdef USE_BUDDY_ALLOCATOR
+#include "buddy.h"
+static buddy_allocator_t *g_buddy = NULL;
+#endif
+
 #ifndef PR_SET_NO_NEW_PRIVS
 #define PR_SET_NO_NEW_PRIVS 38
 #endif
@@ -30,6 +35,13 @@ sandbox_t *sandbox_create(const sandbox_config_t *config) {
     sandbox->violations = 0;
     sandbox->seccomp_fd = -1;
     sandbox->event_fd = -1;
+
+#ifdef USE_BUDDY_ALLOCATOR
+    g_buddy = buddy_create(1024 * 1024 * 16);
+    if (!g_buddy) {
+        fprintf(stderr, "warning: failed to create buddy allocator, falling back to system malloc\n");
+    }
+#endif
 
     return sandbox;
 }
@@ -109,6 +121,13 @@ void sandbox_destroy(sandbox_t *sandbox) {
     }
     sandbox->config.rules = NULL;
     sandbox->config.rule_count = 0;
+
+#ifdef USE_BUDDY_ALLOCATOR
+    if (g_buddy) {
+        buddy_destroy(g_buddy);
+        g_buddy = NULL;
+    }
+#endif
 
     free(sandbox);
 }

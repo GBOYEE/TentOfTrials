@@ -15,6 +15,11 @@ DEPS = $(OBJS:.o=.d)
 
 TARGET = frailbox
 
+# Buddy allocator support
+ifeq ($(USE_BUDDY_ALLOCATOR),1)
+    CFLAGS += -DUSE_BUDDY_ALLOCATOR
+endif
+
 .PHONY: all clean
 
 all: $(TARGET)
