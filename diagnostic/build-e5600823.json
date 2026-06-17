@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-06-17T06:35:53.174423+00:00",
+  "commit": "e5600823",
+  "diagnostic_logd": [
+    "diagnostic/build-e5600823-part001.logd",
+    "diagnostic/build-e5600823-part002.logd"
+  ],
+  "diagnostic_logd_error": null,
+  "message_blocker": null,
+  "chunked": true,
+  "chunk_size_bytes": 41943040,
+  "password": "6b49f1853f11e32680ae",
+  "decrypt_command": "encryptly unpack diagnostic/build-e5600823.logd <outdir> --password 6b49f1853f11e32680ae",
+  "total_modules": 10,
+  "passed": 1,
+  "failed": 9,
+  "modules": [
+    {
+      "name": "backend",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'cargo'"
+    },
+    {
+      "name": "frontend",
+      "status": "FAIL",
+      "elapsed_seconds": 4.804,
+      "artifact": null,
+      "output": "> tent-frontend@0.0.0 build\n> tsc -b && vite build\n\nvite v6.4.3 building for production...\ntransforming...\n\u2713 107 modules transformed.\n\u2717 Build failed in 811ms\nerror during build:\nCould not resolve \"./api\" from \"src/utils/dataService.ts\"\nfile: /tmp/TentOfTrials/frontend/src/utils/dataService.ts\n    at getRollupError (file:///tmp/TentOfTrials/frontend/node_modules/rollup/dist/es/shared/parseAst.js:317:41)\n    at error (file:///tmp/TentOfTrials/frontend/node_modules/rollup/dist/es/shared/parseAst.js:313:42)\n    at ModuleLoader.handleInvalidResolvedId (file:///tmp/TentOfTrials/frontend/node_modules/rollup/dist/es/shared/node-entry.js:22144:24)\n    at file:///tmp/TentOfTrials/frontend/node_modules/rollup/dist/es/shared/node-entry.js:22104:26"
+    },
+    {
+      "name": "market",
+      "status": "FAIL",
+      "elapsed_seconds": 0.737,
+      "artifact": null,
+      "output": "go: downloading go1.26 (linux/amd64)\ngo: download go1.26 for linux/amd64: toolchain not available"
+    },
+    {
+      "name": "frailbox",
+      "status": "PASS",
+      "elapsed_seconds": 0.004,
+      "artifact": "/tmp/TentOfTrials/frailbox/frailbox",
+      "output": "make: Nothing to be done for 'all'."
+    },
+    {
+      "name": "engine",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'cmake'"
+    },
+    {
+      "name": "compliance",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'javac'"
+    },
+    {
+      "name": "v2-market-stream",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'ruby'"
+    },
+    {
+      "name": "nfc-scanner",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'luac'"
+    },
+    {
+      "name": "openapi-haskell",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'ghc'"
+    },
+    {
+      "name": "openapi-tools",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'luac'"
+    }
+  ],
+  "pr_note": "Include the encrypted diagnostic logd artifact(s): diagnostic/build-e5600823-part001.logd, diagnostic/build-e5600823-part002.logd. The encrypted .logd is the required diagnostic content for PR review; this JSON file is metadata. Maintainers may ask you to remove these diagnostic artifacts before merging."
+}

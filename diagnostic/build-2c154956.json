@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-06-17T06:33:14.502616+00:00",
+  "commit": "2c154956",
+  "diagnostic_logd": [
+    "diagnostic/build-2c154956-part001.logd",
+    "diagnostic/build-2c154956-part002.logd"
+  ],
+  "diagnostic_logd_error": null,
+  "message_blocker": null,
+  "chunked": true,
+  "chunk_size_bytes": 41943040,
+  "password": "852bea544bda4d065585",
+  "decrypt_command": "encryptly unpack diagnostic/build-2c154956.logd <outdir> --password 852bea544bda4d065585",
+  "total_modules": 10,
+  "passed": 1,
+  "failed": 9,
+  "modules": [
+    {
+      "name": "backend",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'cargo'"
+    },
+    {
+      "name": "frontend",
+      "status": "FAIL",
+      "elapsed_seconds": 4.407,
+      "artifact": null,
+      "output": "> tent-frontend@0.0.0 build\n> tsc -b && vite build\n\nsrc/pages/AdminPage.tsx(114,17): error TS2323: Cannot redeclare exported variable 'AdminPage'.\nsrc/pages/AdminPage.tsx(621,10): error TS2323: Cannot redeclare exported variable 'AdminPage'.\nsrc/pages/AdminPage.tsx(621,10): error TS2484: Export declaration conflicts with exported declaration of 'AdminPage'.\nsrc/pages/AdminPage.tsx(628,8): error TS2322: Type 'unknown' is not assignable to type 'IntrinsicAttributes'.\nsrc/pages/AdminPage.tsx(628,22): error TS2698: Spread types may only be created from object types.\nsrc/pages/TradePage.tsx(73,17): error TS2323: Cannot redeclare exported variable 'TradePage'.\nsrc/pages/TradePage.tsx(635,10): error TS2323: Cannot redeclare exported variable 'TradePage'.\nsrc/pages/TradePage.tsx(635,10): error TS2484: Export declaration conflicts with exported declaration of 'TradePage'.\nsrc/pages/TradePage.tsx(642,8): error TS2322: Type 'unknown' is not assignable to type 'IntrinsicAttributes'.\nsrc/pages/TradePage.tsx(642,22): error TS2698: Spread types may only be created from object types."
+    },
+    {
+      "name": "market",
+      "status": "FAIL",
+      "elapsed_seconds": 0.482,
+      "artifact": null,
+      "output": "go: downloading go1.26 (linux/amd64)\ngo: download go1.26 for linux/amd64: toolchain not available"
+    },
+    {
+      "name": "frailbox",
+      "status": "PASS",
+      "elapsed_seconds": 0.495,
+      "artifact": "/tmp/TentOfTrials/frailbox/frailbox",
+      "output": "gcc -Wall -Wextra -Wpedantic -std=c2x -O2 -g -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fPIE -Iinclude -MMD -MP -c src/arena.c -o build/src/arena.o\ngcc -Wall -Wextra -Wpedantic -std=c2x -O2 -g -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fPIE -Iinclude -MMD -MP -c src/logger.c -o build/src/logger.o\ngcc -Wall -Wextra -Wpedantic -std=c2x -O2 -g -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fPIE -Iinclude -MMD -MP -c src/sandbox.c -o build/src/sandbox.o\ngcc -Wall -Wextra -Wpedantic -std=c2x -O2 -g -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fPIE -Iinclude -MMD -MP -c main.c -o build/main.o\ngcc -Wall -Wextra -Wpedantic -std=c2x -O2 -g -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fPIE -Iinclude build/src/arena.o build/src/logger.o build/src/sandbox.o build/main.o -o frailbox -pie -z relro -z now\nsrc/arena.c: In function \u2018arena_contains\u2019:\nsrc/arena.c:179:17: warning: comparison of distinct pointer types lacks a cast\n  179 |             ptr < (char *)region->start + region->size) {\n      |                 ^\nsrc/logger.c: In function \u2018log_message\u2019:\nsrc/logger.c:315:5: warning: \u2018__builtin___strncpy_chk\u2019 output may be truncated copying 4095 bytes from a string of length 4095 [-Wstringop-truncation]\n  315 |     strncpy(g_ring_buffer.entries[g_ring_buffer.head], message, MAX_LOG_LINE - 1);\n      |     ^"
+    },
+    {
+      "name": "engine",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'cmake'"
+    },
+    {
+      "name": "compliance",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'javac'"
+    },
+    {
+      "name": "v2-market-stream",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'ruby'"
+    },
+    {
+      "name": "nfc-scanner",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'luac'"
+    },
+    {
+      "name": "openapi-haskell",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'ghc'"
+    },
+    {
+      "name": "openapi-tools",
+      "status": "FAIL",
+      "elapsed_seconds": 0,
+      "artifact": null,
+      "output": "Command not found: [Errno 2] No such file or directory: 'luac'"
+    }
+  ],
+  "pr_note": "Include the encrypted diagnostic logd artifact(s): diagnostic/build-2c154956-part001.logd, diagnostic/build-2c154956-part002.logd. The encrypted .logd is the required diagnostic content for PR review; this JSON file is metadata. Maintainers may ask you to remove these diagnostic artifacts before merging."
+}
