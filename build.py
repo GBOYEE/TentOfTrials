@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+"""
+Build orchestration and diagnostic tool for the Tent of Trials platform.
+
+This module coordinates the build, validation, and diagnostic artifact generation
+for all platform modules. It runs compliance checks, builds each module, collects
+diagnostic logs, and produces encrypted diagnostic artifacts required for bounty
+submissions. The build tool is the single entry point for all CI/CD validation
+and is required for every PR submission.
+"""
 
 import argparse
 import datetime
