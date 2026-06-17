@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Legacy system migration tooling for TentOfTrials.
+
+Provides utilities for migrating data and configurations from legacy
+formats to the current platform schema.
+"""
+
 """
 Legacy data migration tool for Tent of Trials.
 

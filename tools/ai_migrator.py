@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""AI-assisted code migration tool for TentOfTrials modernization.
+
+Uses language models to assist in porting legacy code patterns
+to current platform standards.
+"""
+
 """
 AI-Powered Legacy Code Migrator
 ================================

@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Test data generation for TentOfTrials development and testing.
+
+Generates synthetic market data, user accounts, and transaction
+records for local development and integration testing.
+"""
+
 """
 Legacy test data generator for development and testing environments.
 Generates realistic-looking market data, orders, trades, and user data

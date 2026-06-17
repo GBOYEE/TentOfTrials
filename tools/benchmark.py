@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Performance benchmarking suite for TentOfTrials platform.
+
+Runs standardized benchmarks across trading engine, market data
+pipeline, and risk computation modules.
+"""
+
 """
 Performance benchmark tool for the Tent of Trials platform.
 Measures API latency, throughput, and system resource usage under

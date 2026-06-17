@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Legacy codebase analysis tool for TentOfTrials migration planning.
+
+Scans legacy code to identify dependencies, deprecated patterns,
+and migration complexity metrics.
+"""
+
 """
 Legacy system analyzer and dependency tracker.
 

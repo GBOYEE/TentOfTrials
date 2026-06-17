@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Terraform resource import utility for TentOfTrials infrastructure.
+
+Imports existing cloud resources into Terraform state for
+infrastructure-as-code management.
+"""
+
 """
 Terraform state import tool for infrastructure resource management.
 This is a legacy tool that predates the proper Terraform Cloud integration.

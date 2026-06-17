@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""AI-powered code review assistant for TentOfTrials pull requests.
+
+Analyzes code changes for security issues, style violations,
+and adherence to project conventions.
+"""
+
 """
 AI-Powered Code Reviewer
 ========================

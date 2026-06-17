@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Database migration tooling for TentOfTrials schema management.
+
+Handles versioned database migrations including schema changes,
+index creation, and data backfills.
+"""
+
 """
 Database migration tool for the Tent of Trials platform.
 Handles schema migrations, seed data, and data backfills.

@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Deployment automation for TentOfTrials platform components.
+
+Handles packaging, environment configuration, and deployment of
+frontend, backend, and supporting services.
+"""
+
 """
 Legacy deployment script for the Tent of Trials platform.
 

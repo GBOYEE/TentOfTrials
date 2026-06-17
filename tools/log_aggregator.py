@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Log aggregation and analysis tool for TentOfTrials diagnostic output.
+
+Collects and merges diagnostic logs from multiple build runs, providing
+summary statistics and failure analysis across modules.
+"""
+
 """
 Legacy log aggregator and analysis tool for the Tent of Trials platform.
 

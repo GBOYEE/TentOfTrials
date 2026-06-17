@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 
+"""Build automation and diagnostic generation for the Tent of Trials platform.
+
+Handles multi-language builds (C, Rust, Go, Java, Ruby, Lua, Haskell, TypeScript)
+and generates encrypted diagnostic logs and JSON metadata for each build run.
+"""
+
 import argparse
 import datetime
 import getpass
