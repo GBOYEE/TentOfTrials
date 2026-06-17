@@ -126,7 +126,7 @@ MODULES = [
         name="compliance",
         language="Java",
         dir=ROOT / "compliance",
-        build_cmd=["javac", "-d", "build", "ComplianceAuditor.java"],
+        build_cmd=["bash", "-c", "javac -d build ComplianceAuditor.java RuleEngine.java ReportGenerator.java SftpTransporter.java AuditTrail.java ComplianceRecord.java ComplianceResult.java"],
         clean_cmd=["rm", "-rf", "build"],
         build_dir=ROOT / "compliance" / "build",
     ),
