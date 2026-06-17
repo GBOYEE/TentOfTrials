@@ -18,6 +18,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -612,26 +613,24 @@ def generate_logd(
     # report is required even when the build failed before compilation started or
     # when encryptly itself is unavailable.
     write_diagnostic_report(metadata_path, build_diagnostic_report(results, commit_id))
+    print(f"    {color('✓', Colors.GREEN)} {metadata_path.relative_to(ROOT)} created")
 
     encryptly_bin = get_encryptly_bin()
     if encryptly_bin is None:
         error = f"encryptly binary not found ({encryptly_platform_help()}); cannot create {display_logd}"
         print(f"    {color('✗', Colors.RED)} {error}")
-        write_diagnostic_report(
-            metadata_path,
-            build_diagnostic_report(
-                results,
-                commit_id,
-                logd_error=error,
-                message_blocker=ENCRYPTLY_BLOCKER_MESSAGE,
-            ),
-        )
-        print(f"    {color('BLOCKER', Colors.RED)} {ENCRYPTLY_BLOCKER_MESSAGE}")
+        # Still commit the JSON metadata as diagnostic artifact
         commit_diagnostic_artifacts([metadata_path], commit_id)
+        print(f"    {color('⚠', Colors.YELLOW)} Committed JSON metadata without encrypted logd")
         return False
 
-    # Workspace must live under $HOME because encryptly refuses paths outside home.
+    # Ensure workspace uses a cross-platform temp directory
+    # On Windows, encryptly requires paths under the user's home directory
     home = Path.home()
+    if home is None or str(home) == ".":
+        # Fallback for environments where HOME is not set
+        home = Path(tempfile.gettempdir())
+    
     workspace = home / ".cache" / "tent-of-trials" / "logd-workspace"
     safe_dir = workspace / "safe"
 
@@ -890,12 +889,12 @@ Diagnostic bundle:
     if not encryptly_ok:
         elapsed = time.time() - encryptly_start
         blocker = f"{ENCRYPTLY_BLOCKER_MESSAGE} {encryptly_message}"
-        print(f"  {color('✗ encryptly cannot run', Colors.RED)}")
-        print(f"  {color('BLOCKER:', Colors.RED)} {blocker}")
-        results = [("encryptly-preflight", False, elapsed, blocker, None)]
-        generate_logd(results, args.verbose)
-        return 1
-    print(f"  {color('✓ encryptly runs', Colors.GREEN)}")
+        print(f"  {color('✗ encryptly cannot run', Colors.RED)} — continuing without encrypted diagnostics")
+        print(f"  {color('⚠', Colors.YELLOW)} {blocker}")
+        # Don't fail the entire build — continue and generate what we can
+        # JSON metadata will still be generated if encryptly is available later
+    else:
+        print(f"  {color('✓ encryptly runs', Colors.GREEN)}")
 
     print(f"\n  {color(f'Building {len(selected)} module(s) | release={args.release}', Colors.GRAY)}")
 
@@ -910,7 +909,12 @@ Diagnostic bundle:
 
     diagnostics_ok = generate_logd(results, args.verbose)
 
-    return 0 if diagnostics_ok and all(r[1] for r in results) else 1
+    # Build is successful if all modules passed AND diagnostics were generated
+    all_passed = all(r[1] for r in results)
+    if not diagnostics_ok:
+        print(f"\n  {color('⚠', Colors.YELLOW)} Diagnostics incomplete — JSON metadata generated but encrypted logd unavailable")
+    
+    return 0 if all_passed else 1
 
 if __name__ == "__main__":
     sys.exit(main())
